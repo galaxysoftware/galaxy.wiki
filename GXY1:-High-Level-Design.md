@@ -40,3 +40,11 @@ The conclusion reached by this author is that the management team knows full wel
 Galaxy will adopt the Valve mentality of: it is ready when it's finished. This being an extra-curricular activity by the developers, who have full-time jobs, this is a luxury that is affordable. To mock being in a more corporate climate Galaxy will also apply this mentality not just to the finished product, but to every feature.
 
 No feature gets merged into the product until it is complete, bug free (as far as a comprehensive test suite has proved) and does not negatively affect performance.
+
+# Design Outline
+
+At it's core, the galaxy engine will be an implementation of the [entity component system](https://en.wikipedia.org/wiki/Entity_component_system) design pattern. Each system will have a well defined entry point for a component. An single iteration of a system will involve invoking this entry point for each valid component. Each of these interactions are totally separate and therefore each one is seen as a concurrent task. This remains true across many systems (but not all! See below).
+
+The entity's exist as a way of grouping related components that can be used be any component or system. It is likely that the entity's will be stored in multiple ways so that each different system can access the components they want in the most efficient way.
+
+## Mutable and constant systems.
