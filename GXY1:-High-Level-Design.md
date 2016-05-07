@@ -21,6 +21,12 @@ A common pattern across this engine's is that they all start life as C. It is on
 
 Now there's nothing wrong with this. Great software has been written in C and compiled with `g++`. But it is the underlying principle that pushes this project that a game engine can be written from the ground up in modern C++, as is C++ was totally independent from C. There is no belief that this would be better or worse, but just that it can be done.
 
+### Concurrency
+
+A side-effect of the old codebases is they come from a single-threaded era. The code is entrenched in design patterns that were fine but are a hindrance to multi-threading: global variables, statics, mutable data-structures. Game engine's are classically mostly single-threaded for these reasons (an oft seen pattern is: 1 thread for rendering, 1 for updating, 1 for networking and 1 for audio).
+
+By designing the engine from the ground up with a strong emphases on concurrent execution this patterns are avoidable. Design for the Galaxy engine will heed [Amdahl's Law](https://en.wikipedia.org/wiki/Amdahl's_law) and look for almost perfect concurrency to see an almost linear performance across more cores.
+
 ## Reliability
 
 Games have the worst deadlines of almost all software. They are tightly coupled with massive marketing schemes, physical production lines, brick and mortar shops and other billion dollar companies. A game must release when it was decided upon, bugs and warts and all.
